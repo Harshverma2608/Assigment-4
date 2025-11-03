@@ -1,0 +1,39 @@
+﻿using System;
+
+class BankAccount
+{
+    private double balance;
+    public double Balance
+    {
+        get { return balance; }
+        private set { balance = value; }
+    }
+
+    public void Deposit(double amount)
+    {
+        Balance += amount;
+    }
+
+    public void Withdraw(double amount)
+    {
+        if (amount <= Balance)
+            Balance -= amount;
+        else
+            Console.WriteLine("Insufficient Balance!");
+    }
+}
+
+/*class Program
+{
+    static void Main()
+    {
+        BankAccount acc = new BankAccount();
+
+        acc.Deposit(1000);
+        Console.WriteLine($"After deposit, Balance = {acc.Balance}");
+
+        acc.Withdraw(500);
+        Console.WriteLine($"After withdrawal, Balance = {acc.Balance}");
+    }
+}*/
+
